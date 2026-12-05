@@ -1,0 +1,73 @@
+Bscs26063_ICT_log.txt
+ICT Lab 13: RAG-based chatbot (Capstone Part I)
+
+Task 1: GitHub repository
+What I did: Created a new repository with a README file.
+Settings: name = bscs26063_ICT_project
+Problems and fixes: None.
+Result: Repository ready.
+
+Task 2: api_keys.txt
+What I did: Made api_keys.txt on my laptop to keep my keys. It stays on my computer.
+Problems and fixes: None.
+Result: File ready, will not be uploaded.
+
+Task 3: Groq key
+What I did: Signed up on console.groq.com, created an API key, copied it at once and saved it in api_keys.txt.
+Problems and fixes: None.
+Result: Groq key ready.
+
+Task 4: Pinecone key
+What I did: Signed up on app.pinecone.io (free plan), copied the API key into api_keys.txt.
+Problems and fixes: None.
+Result: Pinecone key ready.
+
+Task 5: Cloudflare
+What I did: Signed up, verified my email, created a Workers AI token and copied my Account ID. Saved both in api_keys.txt and selected the embedding model.
+Settings: model = @cf/baai/bge-large-en-v1.5 (1024 numbers per text, same as the index dimension).
+Problems and fixes: None.
+Result: Token, Account ID and model ready.
+
+Task 6: Notebook setup
+What I did: Uploaded PDF_Chatbot.ipynb to Colab, saved a copy and filled in my keys, the model name and the index name in sections 2, 3 and 4.
+Settings: index name uses lowercase letters, numbers and hyphens only.
+Problems and fixes: None.
+Result: Notebook ready.
+
+Task 7: PDF and embeddings
+What I did: Ran the install and imports cells, uploaded the PDF, ran the chunking cell, then created the index and uploaded the chunks.
+Settings: chunk_size=500, chunk_overlap=50, index = bscs26063-chunk500
+Problems and fixes: None.
+Result: 1253 chunks stored in Pinecone.
+
+Task 8: System prompt
+What I did: Wrote my own prompt in section 4 and ran the cell.
+Settings: prompt used:
+  You are a helpful study assistant that answers questions about a deep learning book (Grokking deep learning). Your job is to explain its content clearly to a student.
+  Use only the PDF context provided with each question. Base your answer on it and do not use outside knowledge.
+  If the answer is not in the context, reply exactly: "I could not find this in the document." Never guess or make up information.
+  Answer in 3 to 5 clear sentences in a simple, friendly tone. Use bullet points when listing several items.
+Problems and fixes: None.
+Result: Prompt saved in the notebook and report.
+
+Task 9: Three indexes
+What I did: Kept the 500 index. For the other two I changed the chunk settings and the index name, created the index and uploaded the chunks. Checked all three in the Pinecone dashboard.
+Settings:
+  A: 200 / 20, bscs26063-chunk200, 3288 chunks
+  B: 500 / 50, bscs26063-chunk500, 1253 chunks
+  C: 1000 / 100, bscs26063-chunk1000, 638 chunks
+Problems and fixes: I got errors from Pinecone while creating the indexes, and I got the Cloudflare 429 error here as well. I tried again after waiting until all three indexes were created and uploaded.
+Result: All three indexes are in Pinecone.
+
+Task 10: Testing the three indexes
+What I did: For each setup I pointed index to that index, ran section 4 and 5, and asked the same question in a fresh chat: "What is gradient descent and how does the book explain it step by step?" I used demo.close() before switching and copied each answer into my report.
+Settings: index = pc.Index("bscs26063-chunk200"), then chunk500, then chunk1000.
+Problems and fixes:
+  1) Colab lost its variables. I did not redo the upload or index steps because the indexes were already in Pinecone. I ran install and imports again and made a new cell with the Cloudflare details, the Pinecone client and the index line.
+  2) The chat window only showed "Error". I changed section 5 to demo.launch(share=True, debug=True) to see the real message. It said NameError: name 'requests' is not defined. Fix: added "import requests" at the top of my new cell.
+  3) Then I got the error 429 Too Many Requests from Cloudflare again and again, on every setup (200, 500 and 1000). I think it is the free limit on Cloudflare. Each time I had to stop and wait before trying again, so testing took me a lot of time. I kept retrying after waiting until each setup finally gave an answer.
+Result: All three setups answered. A gave clear steps, B gave the most complete answer, C was short and did not mention the learning rate. None said the answer was not found. Full answers and comparison are in my report.
+
+Task 12: Log file
+What I did: Wrote this log with the errors I faced. No API keys are written in it.
+Result: Log finished.
